@@ -1,12 +1,22 @@
+
 {
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "frontend/dist/student-management-portal/browser",
   "functions": {
-    "api/[...path].js": { "maxDuration": 10 }
+    "api/[...path].js": {
+      "runtime": "nodejs22.x",
+      "maxDuration": 10
+    }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/[...path]" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/[...path]"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
