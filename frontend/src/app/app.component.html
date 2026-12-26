@@ -1,0 +1,276 @@
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">SP</div>
+      <div>
+        <strong>StudentPro</strong>
+        <small>Management System</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section">MAIN MENU</div>
+
+    <nav class="side-nav">
+      <a class="nav-item active" href="#overview">
+        <span>▦</span> Dashboard
+      </a>
+      <a class="nav-item" href="#records">
+        <span>♙</span> Students
+      </a>
+      <div class="nav-item">
+        <span>▤</span> Departments
+      </div>
+      <div class="nav-item">
+        <span>▣</span> Academic Records
+      </div>
+    </nav>
+
+    <div class="sidebar-section settings-label">PREFERENCES</div>
+    <div class="nav-item">
+      <span>⚙</span> Settings
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-icon">✦</div>
+        <strong>Need assistance?</strong>
+        <small>Manage your student records with ease.</small>
+      </div>
+      <div class="sidebar-version">STUDENTPRO · VERSION 1.0</div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-area">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">Workspace / <strong>Dashboard</strong></div>
+        <div class="topbar-title">Student Administration</div>
+      </div>
+
+      <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div class="admin-info">
+          <strong>Administrator</strong>
+          <small>System Admin</small>
+        </div>
+        <span class="profile-arrow">⌄</span>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- Welcome section -->
+      <section class="welcome-banner" id="overview">
+        <div class="welcome-content">
+          <span class="welcome-tag">✦ ADMIN WORKSPACE</span>
+          <h1>Student Management</h1>
+          <p>Manage student records, departments and academic details from one place.</p>
+          <button class="banner-btn" (click)="openAdd()">＋ Add New Student</button>
+        </div>
+        <div class="banner-decoration">
+          <div class="decoration-circle circle-one"></div>
+          <div class="decoration-circle circle-two"></div>
+          <div class="decoration-icon">🎓</div>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <div class="alert success" *ngIf="success">{{ success }}</div>
+      <div class="alert error" *ngIf="error">{{ error }}</div>
+
+      <!-- Statistics -->
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon purple">♙</span>
+            <span class="stat-label">STUDENT OVERVIEW</span>
+          </div>
+          <div class="stat-number">{{ students.length }}</div>
+          <div class="stat-description">Total registered students</div>
+          <div class="stat-bottom"><span class="stat-dot purple-dot"></span> All student records</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon green">✓</span>
+            <span class="stat-label">ACTIVE MEMBERS</span>
+          </div>
+          <div class="stat-number">{{ activeCount }}</div>
+          <div class="stat-description">Currently active students</div>
+          <div class="stat-bottom"><span class="stat-dot green-dot"></span> Active enrollment</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon orange">▦</span>
+            <span class="stat-label">ACADEMIC DIVISIONS</span>
+          </div>
+          <div class="stat-number">{{ departmentCount }}</div>
+          <div class="stat-description">Departments represented</div>
+          <div class="stat-bottom"><span class="stat-dot orange-dot"></span> Department coverage</div>
+        </article>
+      </section>
+
+      <!-- Student form -->
+      <section class="panel form-panel" *ngIf="showForm">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">STUDENT INFORMATION</span>
+            <h2>{{ editingId ? 'Edit Student' : 'Add New Student' }}</h2>
+            <p class="muted">Enter the student's information below.</p>
+          </div>
+          <button class="icon-btn" (click)="closeForm()">✕</button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <div class="form-grid">
+            <label>Student ID
+              <input formControlName="studentId" placeholder="e.g. STU001">
+              <small *ngIf="fieldInvalid('studentId')">Student ID is required (minimum 3 characters).</small>
+            </label>
+
+            <label>Full name
+              <input formControlName="name" placeholder="Enter full name">
+              <small *ngIf="fieldInvalid('name')">Enter at least 2 characters.</small>
+            </label>
+
+            <label>Email address
+              <input type="email" formControlName="email" placeholder="student@example.com">
+              <small *ngIf="fieldInvalid('email')">Enter a valid email.</small>
+            </label>
+
+            <label>Phone number
+              <input formControlName="phone" maxlength="10" placeholder="10-digit mobile number">
+              <small *ngIf="fieldInvalid('phone')">Enter exactly 10 digits.</small>
+            </label>
+
+            <label>Department
+              <select formControlName="department">
+                <option>Information Technology</option>
+                <option>Computer Science</option>
+                <option>Electronics</option>
+                <option>Electrical</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>Year of study
+              <select formControlName="year">
+                <option [ngValue]="1">First Year</option>
+                <option [ngValue]="2">Second Year</option>
+                <option [ngValue]="3">Third Year</option>
+                <option [ngValue]="4">Fourth Year</option>
+                <option [ngValue]="5">Fifth Year</option>
+              </select>
+            </label>
+
+            <label>Status
+              <select formControlName="status">
+                <option>Active</option>
+                <option>Inactive</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-btn" (click)="closeForm()">Cancel</button>
+            <button type="submit" class="primary-btn">
+              {{ editingId ? 'Save Changes' : 'Add Student' }}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Student records -->
+      <section class="panel records-panel" id="records">
+        <div class="panel-heading records-heading">
+          <div>
+            <span class="section-kicker">DATABASE MANAGEMENT</span>
+            <h2>Student Records</h2>
+            <p class="muted">View, search and manage all registered students.</p>
+          </div>
+
+          <div class="search-box">
+            <span>⌕</span>
+            <input [(ngModel)]="search"
+                   [ngModelOptions]="{standalone:true}"
+                   (keyup.enter)="loadStudents()"
+                   placeholder="Search students...">
+            <button (click)="loadStudents()">Search</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STUDENT DETAILS</th>
+                <th>STUDENT ID</th>
+                <th>DEPARTMENT</th>
+                <th>YEAR</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let student of students">
+                <td>
+                  <div class="person">
+                    <div class="avatar">{{ student.name.charAt(0).toUpperCase() }}</div>
+                    <div>
+                      <strong>{{ student.name }}</strong>
+                      <small>{{ student.email }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="id-cell">{{ student.studentId }}</td>
+                <td>{{ student.department }}</td>
+                <td><span class="year-badge">Year {{ student.year }}</span></td>
+                <td>
+                  <span class="status" [class.inactive]="student.status === 'Inactive'">
+                    <span class="status-dot"></span>{{ student.status }}
+                  </span>
+                </td>
+                <td>
+                  <div class="actions">
+                    <button class="edit-btn" (click)="edit(student)">Edit</button>
+                    <button class="delete-btn" (click)="remove(student)">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr *ngIf="!loading && students.length === 0">
+                <td colspan="6" class="empty">No students found. Add your first student to get started.</td>
+              </tr>
+
+              <tr *ngIf="loading">
+                <td colspan="6" class="empty">Loading student records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span>Showing <strong>{{ students.length }}</strong> student record(s)</span>
+          <span class="database-indicator"><span></span> Student database</span>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 StudentPro Management System</span>
+        <span>Built with Angular · Node.js · MongoDB</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
