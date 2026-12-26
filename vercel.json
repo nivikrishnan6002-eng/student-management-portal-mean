@@ -2,7 +2,7 @@
 {
   "version": 2,
   "buildCommand": "npm run build",
-  "outputDirectory": "frontend/dist/student-management-portal",
+  "outputDirectory": "frontend/dist/student-management-portal/browser",
   "functions": {
     "api/[...path].js": {
       "maxDuration": 10
